@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Abhishek Rudragoudra — Futuristic Portfolio</title>
+    <style>
+        /* Reset & base */
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+         :root {
+            --bg: #030307;
+            --neon1: #4a6cff;
+            --neon2: #d48cff;
+            --accent: #a8b8ff;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-2: rgba(0, 255, 255, 0.06);
+            --card-w: 340px;
+            --blur: 10px;
+            --glass-border: 1px solid rgba(0, 255, 255, 0.12);
+            --font-sans: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        html,
+        body {
+            height: 100%;
+            font-family: var(--font-sans);
+            background: linear-gradient(180deg, #0f0f14 0%, #1a1a20 100%);
+            color: #e6ffff;
+        }
+        /* Layout */
+        
+        .wrap {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+        
+        header.main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 32px;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(var(--blur));
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+        
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            background: url('yourphoto.jpg') center/cover no-repeat;
+            border: 2px solid var(--neon1);
+            box-shadow: 0 6px 30px rgba(0, 255, 255, 0.06), 0 0 30px rgba(155, 89, 255, 0.12) inset
+        }
+        
+        .brand h1 {
+            font-size: 18px;
+            letter-spacing: 0.6px
+        }
+        
+        .brand p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6)
+        }
+        /* Menu */
+        
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+        
+        .lang-switch {
+            display: flex;
+            gap: 6px
+        }
+        
+        .lang-switch button {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px;
+            border-radius: 8px;
+            color: inherit;
+            cursor: pointer
+        }
+        
+        .more {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--neon1), var(--neon2));
+            box-shadow: 0 8px 30px rgba(155, 89, 255, 0.12);
+            display: grid;
+            place-items: center;
+            cursor: pointer
+        }
+        /* Hero */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            padding: 48px;
+            align-items: center
+        }
+        
+        .intro {
+            padding: 28px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.01));
+            border-radius: 18px;
+            border: var(--glass-border);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(var(--blur))
+        }
+        
+        .intro h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 18px rgba(0, 246, 255, 0.12)
+        }
+        
+        .intro p.lead {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 18px
+        }
+        
+        .cta {
+            display: flex;
+            gap: 12px
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            background: linear-gradient(90deg, rgba(0, 246, 255, 0.06), rgba(155, 89, 255, 0.04));
+        }
+        /* Floating neon card */
+        
+        .neon-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 255, 0.08);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.02));
+            box-shadow: 0 10px 60px rgba(0, 246, 255, 0.04);
+            position: relative
+        }
+        
+        .logo-line {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px
+        }
+        
+        .tag {
+            font-size: 12px;
+            color: var(--accent);
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(0, 255, 195, 0.06), rgba(155, 89, 255, 0.04));
+        }
+        /* Skills list */
+        
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px
+        }
+        
+        .skill {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(0, 255, 255, 0.04)
+        }
+        
+        .skill .left {
+            max-width: 72%
+        }
+        
+        .skill h4 {
+            font-size: 14px;
+            margin-bottom: 6px
+        }
+        
+        .skill p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7)
+        }
+        
+        .progress {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 8px
+        }
+        
+        .progress>i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon1), var(--neon2));
+            border-radius: 99px
+        }
+        /* Personal column */
+        
+        .details {
+            padding: 20px;
+            border-radius: 14px;
+            border: var(--glass-border);
+            background: linear-gradient(180deg, rgba(0, 255, 255, 0.02), rgba(155, 89, 255, 0.01));
+        }
+        
+        .details h3 {
+            margin-bottom: 8px
+        }
+        
+        .details ul {
+            list-style: none
+        }
+        
+        .details li {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+            font-size: 13px
+        }
+        
+        .muted {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px
+        }
+        /* Sections */
+        
+        main {
+            padding: 24px
+        }
+        
+        section {
+            margin: 20px 0
+        }
+        /* Footer / Reach */
+        
+        .reach {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-radius: 12px;
+            border: var(--glass-border);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.01));
+        }
+        
+        .reach .links {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        .chip {
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: rgba(0, 0, 0, 0.2)
+        }
+        /* Modal resume */
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+        }
+        
+        .modal .box {
+            width: min(900px, 95%);
+            background: #021;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 255, 255, 0.08)
+        }
+        /* Neon animated border */
+        
+        .neon-outline {
+            position: relative
+        }
+        
+        .neon-outline:before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            background: linear-gradient(90deg, var(--neon1), var(--neon2));
+            filter: blur(20px);
+            opacity: 0.45
+        }
+        /* Responsive */
+        
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+            .brand h1 {
+                font-size: 16px
+            }
+            .avatar {
+                width: 56px;
+                height: 56px
+            }
+        }
+        /* Typing effect */
+        
+        .type {
+            display: inline-block;
+            color: var(--neon1);
+            font-weight: 600
+        }
+        /* small interactions */
+        
+        .more-menu {
+            position: absolute;
+            top: 70px;
+            right: 32px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="main">
+            <div class="brand">
+                <div class="avatar" id="popPhoto" aria-hidden="true"></div>
+                <div>
+                    <h1>Abhishek Rudragoudra</h1>
+                    <p class="muted">Welcome to Abhishek Rudragoudra's Portfolio</p>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="lang-switch" role="tablist" aria-label="language switcher">
+                    <button onclick="setLang('en')">EN</button>
+                    <button onclick="setLang('kn')">ಕನ್ನಡ</button>
+                </div>
+                <div class="more" id="moreBtn" title="More" onclick="toggleMore()">•••</div>
+                <div class="more-menu" id="moreMenu">
+                    <button class="btn">Menu Item 1</button>
+                    <button class="btn">Menu Item 2</button>
+                    <button class="btn">Menu Item 3</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="intro neon-outline">
+                    <div class="logo-line">
+                        <div class="tag">Futuristic · Neon · Responsive</div>
+                        <div style="flex:1"></div>
+                        <div class="muted">Full-stack · AI · Cloud</div>
+                    </div>
+
+                    <h2 id="greet">Welcome to <span class="type" id="typed">Abhishek Rudragoudra's</span> portfolio</h2>
+                    <p class="lead" id="lead">I build production-ready software, integrate AI into daily workflows, and design cloud-first solutions that scale.</p>
+
+                    <div style="display:flex;gap:10px;margin-top:16px;">
+                        <button class="btn" onclick="openModal()">Download Resume</button>
+                        <button class="btn" onclick="scrollToSection('skills')">See Skills</button>
+                    </div>
+
+                    <!-- Slider / Showcase -->
+                    <div style="margin-top:18px">
+                        <div id="slider" style="height:130px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);">
+                            <!-- slides injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neon info card with skills and progress -->
+                <aside class="neon-card neon-outline">
+                    <h3 style="margin:0 0 8px 0">Skills & Expertise</h3>
+                    <div id="skills" class="skills" aria-live="polite">
+                        <div class="skill">
+                            <div class="left">
+                                <h4>Java (OOP) · DSA</h4>
+                                <p>DSA - 400 questions: stack, queue, linked list, advanced tree concepts in C</p>
+                                <div class="progress"><i style="width:92%"></i></div>
+                            </div>
+                            <div style="text-align:right"><span class="muted">Pro</span></div>
+                        </div>
+
+                        <div class="skill">
+                            <div class="left">
+                                <h4>AI Integration</h4>
+                                <p>AI integration in day to day life</p>
+                                <div class="progress"><i style="width:88%"></i></div>
+                            </div>
+                            <div style="text-align:right"><span class="muted">Mastered</span></div>
+                        </div>
+
+                        <div class="skill">
+                            <div class="left">
+                                <h4>Tools & Cloud</h4>
+                                <p>Expert in tools like Power BI · Advanced Excel with AI · Cloud & IT infrastructure</p>
+                                <div class="progress"><i style="width:86%"></i></div>
+                            </div>
+                            <div style="text-align:right"><span class="muted">Expert</span></div>
+                        </div>
+
+                        <div class="skill">
+                            <div class="left">
+                                <h4>Full-stack Development</h4>
+                                <p>Programming and full stack software developer</p>
+                                <div class="progress"><i style="width:84%"></i></div>
+                            </div>
+                            <div style="text-align:right"><span class="muted">Advanced</span></div>
+                        </div>
+
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Personal futuristic column -->
+            <section id="personal" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+                <div class="details neon-outline" style="flex:1;min-width:300px">
+                    <h3>Personal Details</h3>
+                    <ul>
+                        <li>Full Name: "Abhishek Rudragoudra"</li>
+                        <li>Date of Birth: "17/03/2006"</li>
+                        <li>Address: "lives in mustigeri Dist bagalkot tq badami 587206"</li>
+                        <li>Study: "10th in kseeb and 12 in state board"</li>
+                        <li>10th marks is 89.28</li>
+                        <li>12th marks is 69.68</li>
+                        <li>cgpa in case engineering is 8.2</li>
+                    </ul>
+                    <p style="margin-top:12px" class="muted">Thank you for visiting</p>
+                </div>
+
+                <div class="details neon-outline" style="width:360px;min-width:260px">
+                    <h3>Contact — Reach me at</h3>
+                    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+                        <div class="chip">Instagram: abbhii.001</div>
+                        <div class="chip">LinkedIn: null</div>
+                        <div class="chip">WhatsApp: null</div>
+                        <div class="chip">Twitter: null</div>
+                    </div>
+                    <div style="margin-top:12px;display:flex;gap:10px">
+                        <button class="btn" onclick="copyTxt('abbhii.001')">Copy Insta</button>
+                        <button class="btn" onclick="copyTxt('null')">Copy LinkedIn</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects / Gallery slider -->
+            <section id="projects">
+                <h3 style="margin-bottom:10px">Showcase</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+                    <div class="neon-card neon-outline">
+                        <h4>Project Alpha</h4>
+                        <p class="muted">AI automation · Cloud-native · Production</p>
+                    </div>
+                    <div class="neon-card neon-outline">
+                        <h4>Project Beta</h4>
+                        <p class="muted">Data pipelines · Power BI dashboards</p>
+                    </div>
+                    <div class="neon-card neon-outline">
+                        <h4>Project Gamma</h4>
+                        <p class="muted">Full-stack app · Real-time features</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="skill-details" class="details neon-outline" style="margin-top:40px;padding:24px;">
+                <h3>Skill Details</h3>
+                <p class="muted">More in-depth description for each skill will appear here.</p>
+            </section>
+        </main>
+
+        <footer style="padding:20px 32px">
+            <div class="reach">
+                <div>
+                    <strong>Thanks — Abhishek Rudragoudra</strong>
+                    <div class="muted">Polished for interviews at top companies</div>
+                </div>
+                <div class="links">
+                    <div class="chip">Insta: abbhii.001</div>
+                    <div class="chip">LinkedIn: null</div>
+                    <div class="chip">WhatsApp: null</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Resume Modal -->
+    <div class="modal" id="modal">
+        <div class="box">
+            <h3>Resume — Abhishek Rudragoudra</h3>
+            <p class="muted">(Placeholder) Click download to get a printable version.</p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+                <a class="btn" href="#" onclick="downloadResume(event)">Download PDF</a>
+                <button class="btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple language map (English + Kannada)
+        const i18n = {
+            en: {
+                welcome: "Welcome to Abhishek Rudragoudra's Portfolio",
+                lead: "I build production-ready software, integrate AI into daily workflows, and design cloud-first solutions that scale.",
+            },
+            kn: {
+                welcome: "ಅಭಿಷೇಕ್ ರುದ್ರಗೌದ್ರಾ ಅವರ ಪೋರ್ಟ್ಫೋಲಿಯೊಕ್ಕೆ ಸ್ವಾಗತ",
+                lead: "ನಾನು ಉತ್ಪಾದನಾ-ಸಿದ್ಧ ಸಾಫ್ಟ್‌ವೇರ್ ರೂಪಿಸುತ್ತೇನೆ, ದೈನಂದಿನ ಕಾರ್ಯಗಳಲ್ಲಿ AI ಅನ್ನು ವಿಧೇಯಗೊಳಿಸುತ್ತೇನೆ ಮತ್ತು ಕ್ಲೌಡ್-ಫರ್ಸ್ಟ್ ಪರಿಹಾರಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸುತ್ತೇನೆ.",
+            }
+        }
+
+        function setLang(lang) {
+            const L = i18n[lang] || i18n.en;
+            document.getElementById('greet').childNodes[0] && (document.getElementById('greet').innerHTML = L.welcome.replace('Abhishek Rudragoudra', '<span class="type">Abhishek Rudragoudra</span>'));
+            document.getElementById('lead').textContent = L.lead;
+        }
+
+        // More menu
+        function toggleMore() {
+            const m = document.getElementById('moreMenu');
+            m.style.display = m.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Modal
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function downloadResume(e) {
+            e.preventDefault();
+            alert('Resume download placeholder — attach your PDF named resume.pdf in project root and link it to the anchor.');
+        }
+
+        // Slider (auto)
+        const slides = [{
+            title: 'DSA — 400 problems',
+            desc: 'Stacks, Queues, Linked Lists, Advanced Trees (C)'
+        }, {
+            title: 'AI Integration',
+            desc: 'AI in day-to-day workflows & automations'
+        }, {
+            title: 'Tools',
+            desc: 'Power BI · Advanced Excel · Cloud & Infra'
+        }];
+        let cur = 0;
+        const slider = document.getElementById('slider');
+
+        function renderSlide() {
+            const s = slides[cur % slides.length];
+            slider.innerHTML = `<div style=\"padding:18px;display:flex;flex-direction:column;gap:6px;height:100%;justify-content:center\"><strong style=\"font-size:16px\">${s.title}</strong><span class=\"muted\">${s.desc}</span></div>`;
+            cur++;
+        }
+        renderSlide();
+        setInterval(renderSlide, 3800);
+
+        // small helpers
+        function scrollToSection(id) {
+            document.getElementById(id) ? .scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function copyTxt(text) {
+            navigator ? .clipboard ? .writeText(text).then(() => alert('Copied: ' + text));
+        }
+
+        function copyEmail() {
+            copyTxt('abbhii.001');
+        }
+
+        // initial language
+        setLang('en');
+
+        // photo pop on scroll
+        window.addEventListener('scroll', () => {
+            const p = document.getElementById('popPhoto');
+            if (window.scrollY > 120) {
+                p.style.transform = 'scale(1.35)';
+                p.style.transition = '0.4s';
+            } else {
+                p.style.transform = 'scale(1)';
+            }
+        });
+    </script>
+</body>
+
+</html>
